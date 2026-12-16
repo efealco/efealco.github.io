@@ -21,6 +21,8 @@
 ## Yayın
 - GitHub Pages: https://efealco.github.io (repo `efealco/efealco.github.io`, herkese açık, kaynak `main` dalının kökü). 2026-12-16'da yayına alındı.
 - `main` dalına her push siteyi otomatik yeniden yayınlıyor. Ayrı bir build ya da workflow yok.
+- Özel alan adı: https://efealco.tech (2026-12-16). Kökteki `CNAME` dosyası bu yüzden var, silinmemeli. HTTPS zorunlu; `www.` ve `efealco.github.io` adresleri `efealco.tech`'e yönleniyor.
+- DNS Hostinger'da (ad sunucuları `dns-parking.com`). `@` için GitHub'ın 4 A kaydı (185.199.108-111.153), `www` için `efealco.github.io` CNAME kaydı var. Hostinger'ın eski ALIAS/CDN kaydı silindi. `ftp` A ve MX kayıtları olduğu gibi bırakıldı (e-posta kullanılmıyor).
 
 ## Kararlar (2026-12-16)
 - İçerik kaynakları: GitHub profili ve repoları (`gh api`) ile kullanıcının yapıştırdığı LinkedIn özeti ve deneyim ekran görüntüsü. LinkedIn otomatik erişimi engelliyor (HTTP 999), içerik için kullanıcıdan isteyin.
