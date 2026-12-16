@@ -18,6 +18,10 @@
   - `intro`: preloader ve giriş animasyonu.
 - `assets/avatar.jpg` (masaüstü) ve `assets/avatar-sm.jpg` (<700px): `avatar.png`'den `sips` ile üretildi. Orijinal `avatar.png` kökte duruyor.
 
+## Yayın
+- GitHub Pages: https://efealco.github.io (repo `efealco/efealco.github.io`, herkese açık, kaynak `main` dalının kökü). 2026-12-16'da yayına alındı.
+- `main` dalına her push siteyi otomatik yeniden yayınlıyor. Ayrı bir build ya da workflow yok.
+
 ## Kararlar (2026-12-16)
 - İçerik kaynakları: GitHub profili ve repoları (`gh api`) ile kullanıcının yapıştırdığı LinkedIn özeti ve deneyim ekran görüntüsü. LinkedIn otomatik erişimi engelliyor (HTTP 999), içerik için kullanıcıdan isteyin.
 - Bölüm sırası: Hero → Hakkımda → Marquee → Ne yapıyorum → Deneyim → Projeler (masaüstünde yatay pinli kaydırma) → Yetenekler → Kod dışında (gitar) → İletişim.
@@ -28,4 +32,4 @@
 ## Açık konular
 - Kullanıcının doğrulaması gereken metinler: Siliconmade açıklaması (unvandan çıkarıldı) ve defia Frontend rolündeki React Native ibaresi (özet metninden çıkarıldı). LinkedIn'deki "...more" kısımlarının tam metni henüz eklenmedi.
 - Test: headless Chrome (puppeteer-core, swiftshader) ile 1440x900 ve 390x844 ekran görüntüleri alındı, konsolda hata yok. Gerçek cihazlarda, Safari/Firefox'ta ve ses çalarken test edilmedi.
-- Henüz yayınlanmadı (GitHub Pages, Netlify veya Vercel'e olduğu gibi yüklenebilir). GitHub'daki eski `efealco/portfolyo` reposu bu projeden ayrı.
+- GitHub'daki eski `efealco/portfolyo` reposu bu projeden ayrı.
