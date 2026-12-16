@@ -14,7 +14,8 @@ python3 -m http.server 5173
 
 ## Yayınlama
 
-Klasörü olduğu gibi GitHub Pages, Netlify veya Vercel'e yükle; ek ayar gerekmez.
+GitHub Pages'te `main` dalının kökünden yayında: https://efealco.tech
+`main`'e her push siteyi otomatik günceller. Kökteki `CNAME` dosyası özel alan adı için gerekli, silme.
 
 ## Öne çıkanlar
 

@@ -35,3 +35,5 @@
 - Kullanıcının doğrulaması gereken metinler: Siliconmade açıklaması (unvandan çıkarıldı) ve defia Frontend rolündeki React Native ibaresi (özet metninden çıkarıldı). LinkedIn'deki "...more" kısımlarının tam metni henüz eklenmedi.
 - Test: headless Chrome (puppeteer-core, swiftshader) ile 1440x900 ve 390x844 ekran görüntüleri alındı, konsolda hata yok. Gerçek cihazlarda, Safari/Firefox'ta ve ses çalarken test edilmedi.
 - GitHub'daki eski `efealco/portfolyo` reposu bu projeden ayrı.
+- Hostinger'daki eski web hosting paketi artık bu alan adını sunmuyor. İptal edilip edilmeyeceği kullanıcıya kaldı; alan adı kaydı Hostinger'da yenilenmeli.
+- Yerel test için kullanılan puppeteer-core betikleri (`shot.mjs`) oturumun geçici scratchpad klasöründeydi, repoda yok. Gerekirse yeniden yazılmalı.
