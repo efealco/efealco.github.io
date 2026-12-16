@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Efe Alço — Full-Stack Developer</title>
+  <meta name="description" content="Efe Alço — 5 yıllık deneyime sahip, frontend ağırlıklı Full-Stack Software Developer. React, Angular, React Native, Node.js." />
+  <meta property="og:title" content="Efe Alço — Full-Stack Developer" />
+  <meta property="og:description" content="Ölçeklenebilir, hızlı ve özenle tasarlanmış web deneyimleri." />
+  <meta property="og:image" content="assets/avatar.jpg" />
+  <meta name="theme-color" content="#f4ecdf" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231d2433'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f4ecdf' font-family='Georgia,serif' font-style='italic'>e.</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/avatar.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__panel"></div>
+    <div class="loader__panel"></div>
+    <div class="loader__panel"></div>
+    <div class="loader__inner">
+      <span class="loader__name">Efe Alço</span>
+      <span class="loader__count"><span id="loaderCount">0</span>%</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-magnetic aria-label="Başa dön">efe<span>.</span></a>
+    <nav class="nav__links" aria-label="Ana menü">
+      <a href="#about" data-i18n="nav.about">Hakkımda</a>
+      <a href="#experience" data-i18n="nav.exp">Deneyim</a>
+      <a href="#work" data-i18n="nav.work">Projeler</a>
+      <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="lang" id="langToggle" data-magnetic aria-label="Dili değiştir">
+        <span data-lang="tr">TR</span><span class="lang__sep">/</span><span data-lang="en">EN</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" data-i18n="nav.about">Hakkımda</a>
+    <a href="#experience" data-i18n="nav.exp">Deneyim</a>
+      <a href="#work" data-i18n="nav.work">Projeler</a>
+    <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
+    <a href="#beyond" data-i18n="nav.beyond">Kod Dışında</a>
+    <a href="#contact" data-i18n="nav.contact">İletişim</a>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="heroCanvas"></canvas>
+      <img class="hero__fallback" src="assets/avatar.jpg" alt="Efe Alço'nun yağlı boya tarzı portresi" />
+      <div class="hero__scrim"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal-up">
+          <span class="pulse"></span><span data-i18n="hero.eyebrow">Full-Stack Developer · İstanbul</span>
+        </p>
+        <h1 class="hero__title" aria-label="Efe Alço">
+          <span class="line"><span class="split" data-split>Efe</span></span>
+          <span class="line line--italic"><span class="split" data-split>Alço</span></span>
+        </h1>
+        <p class="hero__lead reveal-up" data-i18n="hero.lead">
+          5 yıldır modern, ölçeklenebilir web ve mobil uygulamalar geliştiriyorum. Karmaşık gereksinimleri <em>güvenilir</em> ve sezgisel yazılımlara dönüştürüyorum.
+        </p>
+        <div class="hero__ctas reveal-up">
+          <a href="#work" class="btn btn--dark" data-magnetic><span data-i18n="hero.cta1">Projelerimi gör</span><i class="arrow">→</i></a>
+          <a href="#contact" class="btn btn--ghost" data-magnetic><span data-i18n="hero.cta2">Merhaba de</span></a>
+        </div>
+      </div>
+
+      <div class="hero__meta reveal-up">
+        <div><span class="mono">01</span><span data-i18n="hero.meta1">React · Angular · React Native</span></div>
+        <div><span class="mono">02</span><span data-i18n="hero.meta2">Node.js · Python · C++ · Qt</span></div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Aşağı kaydır">
+        <span data-i18n="hero.scroll">Kaydır</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="section-label"><span class="mono">(01)</span> <span data-i18n="about.label">Hakkımda</span></p>
+          <p class="about__statement" id="aboutStatement" data-i18n="about.statement">
+            Ben Efe — ürün, tasarım ve mühendisliğin kesiştiği yerde çalışmayı seven, frontend ağırlıklı bir Full-Stack geliştiriciyim. Karmaşık gereksinimleri güvenilir, sezgisel ve sürdürülebilir yazılımlara dönüştürüyorum.
+          </p>
+          <div class="about__cols">
+            <p data-i18n="about.p1">Odağım JavaScript ve TypeScript; React, Angular ve React Native ile uygulamalar geliştiriyorum. Node.js, Python, C++, Java ve Qt ile backend ve sistem seviyesinde çözümler üreterek geliştirme sürecinin tamamında çalışabiliyorum.</p>
+            <p data-i18n="about.p2">Almanya, Avusturya, Polonya ve Romanya'daki ekiplerle endüstriyel dijitalleşme projelerinde çalıştım. Bunlardan biri, Almanya'da 500'den fazla kuleye kurulan bir trafik kontrol sistemiydi.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat__num" data-count="5">0</span><span class="stat__plus">+</span><span class="stat__label" data-i18n="about.stat1">yıl deneyim</span></div>
+            <div class="stat"><span class="stat__num" data-count="500">0</span><span class="stat__plus">+</span><span class="stat__label" data-i18n="about.stat2">kulede çalışan sistem</span></div>
+            <div class="stat"><span class="stat__num" data-count="4">0</span><span class="stat__label" data-i18n="about.stat3">ülkeden ekiplerle iş birliği</span></div>
+          </div>
+        </div>
+        <div class="about__visual">
+          <canvas id="objectsCanvas" aria-hidden="true"></canvas>
+          <p class="about__hint mono" data-i18n="about.hint">↖ sürükle & oyna</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Next.js</span><i>✦</i><span>Angular</span><i>✦</i><span>React Native</span><i>✦</i><span>Node.js</span><i>✦</i><span>Python</span><i>✦</i><span>Qt · C++</span><i>✦</i><span>Docker</span><i>✦</i>
+        <span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Next.js</span><i>✦</i><span>Angular</span><i>✦</i><span>React Native</span><i>✦</i><span>Node.js</span><i>✦</i><span>Python</span><i>✦</i><span>Qt · C++</span><i>✦</i><span>Docker</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services section" id="services">
+      <p class="section-label"><span class="mono">(02)</span> <span data-i18n="services.label">Ne yapıyorum</span></p>
+      <h2 class="section-title"><span data-i18n="services.title">Görünen arayüzden <em>görünmeyen mimariye.</em></span></h2>
+      <ul class="services__list">
+        <li class="service" data-tilt>
+          <span class="service__num mono">01</span>
+          <h3 data-i18n="services.s1t">Web uygulamaları</h3>
+          <p data-i18n="services.s1d">React, Angular ve Next.js ile hızlı, erişilebilir ve bakımı kolay kurumsal ürünler.</p>
+          <span class="service__icon">◐</span>
+        </li>
+        <li class="service" data-tilt>
+          <span class="service__num mono">02</span>
+          <h3 data-i18n="services.s2t">Mobil uygulamalar</h3>
+          <p data-i18n="services.s2d">React Native ile çapraz platform; Kotlin ve SwiftUI ile native deneyimler.</p>
+          <span class="service__icon">◇</span>
+        </li>
+        <li class="service" data-tilt>
+          <span class="service__num mono">03</span>
+          <h3 data-i18n="services.s3t">Backend & sistemler</h3>
+          <p data-i18n="services.s3d">Node.js ve Python mikroservisleri, PostgreSQL, C++/Qt ile sistem seviyesinde çözümler.</p>
+          <span class="service__icon">✺</span>
+        </li>
+        <li class="service" data-tilt>
+          <span class="service__num mono">04</span>
+          <h3 data-i18n="services.s4t">Altyapı & yapay zekâ</h3>
+          <p data-i18n="services.s4d">Docker, Jenkins ve CI/CD süreçleri; AI destekli geliştirme ve eğitmenlik.</p>
+          <span class="service__icon">⚡︎</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="journey section" id="experience">
+      <p class="section-label"><span class="mono">(03)</span> <span data-i18n="journey.label">Deneyim</span></p>
+      <h2 class="section-title"><span data-i18n="journey.title">Beş yıl, dört ülke, <em>bir sürü sistem.</em></span></h2>
+      <ol class="timeline">
+        <li class="timeline__item timeline__item--now">
+          <span class="timeline__year mono"><span data-i18n="journey.y1">Kas 2026 — Şimdi</span></span>
+          <div>
+            <h3>Senior AI &amp; Full Stack Developer / Trainer</h3>
+            <p class="timeline__co">Siliconmade Academy · <span data-i18n="journey.m1">Freelance · Remote</span></p>
+            <p data-i18n="journey.d1">Yapay zekâ destekli yazılım geliştirme ve full-stack teknolojiler üzerine eğitim veriyor, geliştiricilere mentorluk yapıyorum.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__year mono"><span data-i18n="journey.y2">Haz 2024 — Tem 2026</span></span>
+          <div>
+            <h3>Full Stack Engineer</h3>
+            <p class="timeline__co">defia · <span data-i18n="journey.m2">İstanbul · Remote</span></p>
+            <p data-i18n="journey.d2">Cloudflight GmbH'nin Almanya, Polonya, Romanya ve Avusturya ekipleriyle endüstriyel dijitalleşme projeleri. Almanya'da 500+ kuleye kurulan trafik kontrol sisteminde AngularJS frontend, backend mikroservisleri, PostgreSQL, sistem entegrasyonu ve Docker/Jenkins altyapı iyileştirmeleri.</p>
+            <ul class="tags"><li>AngularJS</li><li>Node.js</li><li>PostgreSQL</li><li>Docker</li><li>Jenkins</li></ul>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__year mono"><span data-i18n="journey.y3">Kas 2022 — Tem 2024</span></span>
+          <div>
+            <h3>Frontend Developer</h3>
+            <p class="timeline__co">defia · <span data-i18n="journey.m2">İstanbul · Remote</span></p>
+            <p data-i18n="journey.d3">Kağıtsız üretim süreçleri için satış, üretim ve teslimat akışlarını birleştiren, rol tabanlı bir dijital operasyon panosunu React ile tasarlayıp geliştirdim; React Native ile mobil çözümler ürettim.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>React Native</li><li>Kotlin</li></ul>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <span class="timeline__year mono"><span data-i18n="journey.y4">Oca 2022 — Eki 2022</span></span>
+          <div>
+            <h3>Frontend Developer</h3>
+            <p class="timeline__co">Grey Soft Digital · <span data-i18n="journey.m4">İstanbul · Stajyer → Tam zamanlı</span></p>
+            <p data-i18n="journey.d4">React ve TypeScript ile ölçeklenebilir, sürdürülebilir ve yeniden kullanılabilir frontend mimarisine odaklanan kurumsal web uygulamaları geliştirdim.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>JavaScript</li></ul>
+          </div>
+        </li>
+      </ol>
+      <p class="certs mono"><span data-i18n="journey.certs">Sertifika programları</span> — Meta Front-End Developer · Meta iOS Developer</p>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="work" id="work">
+      <div class="work__head section">
+        <p class="section-label"><span class="mono">(04)</span> <span data-i18n="work.label">Seçili işler</span></p>
+        <h2 class="section-title"><span data-i18n="work.title">Açık kaynak <em>yan projeler.</em></span></h2>
+      </div>
+      <div class="work__pin">
+        <div class="work__track" id="workTrack">
+
+          <article class="card" data-tilt data-cursor="GitHub">
+            <a href="https://github.com/efealco/analytics-dashboard" target="_blank" rel="noopener" class="card__link" aria-label="Analytics Dashboard — GitHub"></a>
+            <div class="card__visual card__visual--1">
+              <div class="mock mock--chart">
+                <div class="mock__kpis"><span></span><span></span><span></span></div>
+                <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 60 C 20 50, 30 55, 50 40 S 80 20, 100 30 S 140 10, 160 18 S 190 5, 200 8" /><path class="area" d="M0 60 C 20 50, 30 55, 50 40 S 80 20, 100 30 S 140 10, 160 18 S 190 5, 200 8 L200 70 L0 70Z" /></svg>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="mono">01 — 2026</span><span class="card__arrow">↗</span></div>
+              <h3>Analytics Dashboard</h3>
+              <p data-i18n="work.p1">Feature-Sliced Design ile kurulmuş modüler, ölçeklenebilir bir analiz paneli. Sunucu state'i TanStack Query, UI state'i Zustand ile; MSW ile mock API ve Vitest testleri.</p>
+              <ul class="tags"><li>React 18</li><li>TypeScript</li><li>TanStack Query</li><li>Zustand</li><li>Tailwind v4</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-cursor="GitHub">
+            <a href="https://github.com/efealco/taskmanager" target="_blank" rel="noopener" class="card__link" aria-label="TaskManager — GitHub"></a>
+            <div class="card__visual card__visual--2">
+              <div class="mock mock--stack">
+                <span>React · Vite</span><span>Django REST</span><span>Celery · Redis</span><span>PostgreSQL</span>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="mono">02 — 2026</span><span class="card__arrow">↗</span></div>
+              <h3>TaskManager</h3>
+              <p data-i18n="work.p2">Django + React ile full-stack görev yönetimi. JWT kimlik doğrulama, Celery ile asenkron bildirimler, nesne seviyesinde izinler ve Docker ile konteynerleştirme.</p>
+              <ul class="tags"><li>Django</li><li>DRF</li><li>Celery</li><li>React Query</li><li>Docker</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-cursor="GitHub">
+            <a href="https://github.com/efealco/DnD-Kanban-Board" target="_blank" rel="noopener" class="card__link" aria-label="Kanban Board — GitHub"></a>
+            <div class="card__visual card__visual--3">
+              <div class="mock mock--kanban">
+                <div><b></b><b></b><b></b></div>
+                <div><b></b><b class="drag"></b></div>
+                <div><b></b></div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="mono">03 — 2025</span><span class="card__arrow">↗</span></div>
+              <h3>DnD Kanban Board</h3>
+              <p data-i18n="work.p3">Sürükle-bırak destekli, açık/koyu temalı Kanban panosu. dnd-kit ile akıcı etkileşim, ölçeklenebilir state mimarisi ve kalıcı yerel depolama.</p>
+              <ul class="tags"><li>React</li><li>TypeScript</li><li>dnd-kit</li><li>MUI</li><li>Emotion</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-cursor="GitHub">
+            <a href="https://github.com/efealco/freelance-dashboard" target="_blank" rel="noopener" class="card__link" aria-label="Freelance Dashboard — GitHub"></a>
+            <div class="card__visual card__visual--4">
+              <div class="mock mock--saas">
+                <aside></aside>
+                <div><span></span><span></span><span class="wide"></span></div>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="mono">04 — 2026</span><span class="card__arrow">↗</span></div>
+              <h3>Freelance Dashboard</h3>
+              <p data-i18n="work.p4">Freelance geliştiriciler için SaaS paneli: rol tabanlı yetkilendirme, CRUD akışları, sahte ödeme entegrasyonu ve testler.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>MUI</li><li>Axios</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-cursor="GitHub">
+            <a href="https://github.com/efealco/little-lemon-swift-app" target="_blank" rel="noopener" class="card__link" aria-label="Little Lemon iOS — GitHub"></a>
+            <div class="card__visual card__visual--5">
+              <div class="mock mock--phone"><div><span></span><span></span><span></span><span></span></div></div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="mono">05 — 2025</span><span class="card__arrow">↗</span></div>
+              <h3>Little Lemon · iOS</h3>
+              <p data-i18n="work.p5">Meta iOS Developer programı kapsamında SwiftUI ile geliştirilen rezervasyon ve filtrelenebilir/sıralanabilir menü uygulamaları.</p>
+              <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Core Data</li></ul>
+            </div>
+          </article>
+
+          <article class="card" data-tilt data-cursor="GitHub">
+            <a href="https://github.com/efealco/little-lemon" target="_blank" rel="noopener" class="card__link" aria-label="Little Lemon Web — GitHub"></a>
+            <div class="card__visual card__visual--6">
+              <div class="mock mock--web"><i></i><span></span><span class="short"></span><b>Reserve</b></div>
+            </div>
+            <div class="card__body">
+              <div class="card__top"><span class="mono">06 — 2025</span><span class="card__arrow">↗</span></div>
+              <h3>Little Lemon · Web</h3>
+              <p data-i18n="work.p6">Meta Front-End Developer programı için hazırlanan, rezervasyon akışı olan responsive restoran sitesi.</p>
+              <ul class="tags"><li>React</li><li>JavaScript</li><li>Responsive</li></ul>
+            </div>
+          </article>
+
+          <a class="card card--more" href="https://github.com/efealco?tab=repositories" target="_blank" rel="noopener" data-cursor="↗">
+            <span class="card--more__big" data-i18n="work.more">Hepsini gör</span>
+            <span class="mono">github.com/efealco</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="skills section" id="skills">
+      <div class="skills__grid">
+        <div>
+          <p class="section-label"><span class="mono">(05)</span> <span data-i18n="skills.label">Araç kutusu</span></p>
+          <h2 class="section-title"><span data-i18n="skills.title">Her iş için <em>doğru alet.</em></span></h2>
+          <div class="skills__groups">
+            <div class="group"><h4 class="mono" data-i18n="skills.g1">Çekirdek</h4><p>JavaScript · TypeScript · React · Angular · Next.js</p></div>
+            <div class="group"><h4 class="mono" data-i18n="skills.g2">State & Veri</h4><p>TanStack Query · Zustand · Redux · REST / GraphQL</p></div>
+            <div class="group"><h4 class="mono" data-i18n="skills.g3">Mobil</h4><p>React Native · Kotlin · Swift / SwiftUI</p></div>
+            <div class="group"><h4 class="mono" data-i18n="skills.g4">Backend dokunuşu</h4><p>Node.js · Python · Django · Java · C++ · Qt · PostgreSQL</p></div>
+            <div class="group"><h4 class="mono" data-i18n="skills.g5">Altyapı & Araçlar</h4><p>Docker · Jenkins · Git · Vite · Webpack · Vitest</p></div>
+          </div>
+        </div>
+        <div class="sphere-wrap">
+          <div class="sphere" id="sphere" aria-hidden="true"></div>
+          <p class="mono sphere__hint" data-i18n="skills.hint">sürükleyerek döndür</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEYOND ============ -->
+    <section class="beyond section" id="beyond">
+      <div class="beyond__head">
+        <p class="section-label"><span class="mono">(06)</span> <span data-i18n="beyond.label">Kod dışında</span></p>
+        <h2 class="section-title"><span data-i18n="beyond.title">Kafamı dağıtmak istediğimde <em>gitarımı alırım.</em></span></h2>
+        <p class="beyond__sub" data-i18n="beyond.sub">Telleri imlecinle titret. Sesi açmayı unutma.</p>
+        <button class="btn btn--ghost btn--sm" id="soundToggle" data-magnetic>
+          <span class="sound-icon"><i></i><i></i><i></i></span>
+          <span data-i18n="beyond.soundOff">Ses kapalı</span>
+        </button>
+      </div>
+      <div class="guitar" id="guitar">
+        <svg id="strings" preserveAspectRatio="none"></svg>
+        <div class="guitar__notes mono"><span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>e</span></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact section" id="contact">
+      <p class="section-label"><span class="mono">(07)</span> <span data-i18n="contact.label">İletişim</span></p>
+      <h2 class="contact__title">
+        <span class="line"><span class="split-word" data-i18n="contact.l1">Bir fikrin mi var?</span></span>
+        <span class="line"><em class="split-word" data-i18n="contact.l2">Hadi konuşalım.</em></span>
+      </h2>
+      <div class="contact__row">
+        <a href="mailto:alcoefe@gmail.com" class="contact__mail" data-magnetic data-cursor="✉">
+          <span class="contact__circle"><span data-i18n="contact.write">Yaz bana</span></span>
+        </a>
+        <ul class="contact__links">
+          <li><a href="mailto:alcoefe@gmail.com" class="link-roll"><span data-text="alcoefe@gmail.com">alcoefe@gmail.com</span></a></li>
+          <li><a href="https://www.linkedin.com/in/efealco/" target="_blank" rel="noopener" class="link-roll"><span data-text="LinkedIn ↗">LinkedIn ↗</span></a></li>
+          <li><a href="https://github.com/efealco" target="_blank" rel="noopener" class="link-roll"><span data-text="GitHub ↗">GitHub ↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Efe Alço</span>
+    <span class="mono" data-i18n="footer.made">Three.js, GSAP ve bolca kahveyle yapıldı.</span>
+    <a href="#top" class="link-roll"><span data-text="↑ Başa dön" data-i18n="footer.top">↑ Başa dön</span></a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# CLAUDE.md — Efe Alço kişisel websitesi
+
+## Proje
+- Statik kişisel portfolyo sitesi. Build adımı yok, bağımlılıklar CDN üzerinden geliyor: Three.js 0.170 (importmap), GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13, Google Fonts (Fraunces, Inter, JetBrains Mono).
+- Çalıştırma: `python3 -m http.server 5173` → http://localhost:5173
+  - `file://` ile açılmaz: ES modülleri ve WebGL doku yüklemesi için sunucu gerekiyor.
+
+## Dosya düzeni
+- `index.html`: tüm bölümler. Varsayılan metinler Türkçe ve `data-i18n` anahtarlarıyla işaretli.
+- `css/style.css`: renk paleti portreden alındı (krem, Akdeniz mavisi, okra, terakota). Responsive kırılım noktaları 1100, 900 ve 560 px.
+- `js/main.js` (tek modül):
+  - `EN` sözlüğü: TR metinler DOM'dan otomatik okunur, dil tercihi `localStorage.lang` içinde tutulur.
+  - `initHero`: portre WebGL shader'ında çizilir. Cover + odak noktası, `depth()` ile elle yazılmış kafa/gövde maskesi, paralaks, fırça dalgası, kaydırırken boya darbesiyle kaybolma.
+  - `initObjects`: Hakkımda bölümündeki 3D objeler (pena dahil), sürüklenebilir.
+  - `initSphere`: yetenek etiket küresi.
+  - `initGuitar`: SVG teller ve Karplus-Strong ses sentezi.
+  - `setupScroll`: tüm ScrollTrigger animasyonları. Preloader bitince çalışır.
+  - `intro`: preloader ve giriş animasyonu.
+- `assets/avatar.jpg` (masaüstü) ve `assets/avatar-sm.jpg` (<700px): `avatar.png`'den `sips` ile üretildi. Orijinal `avatar.png` kökte duruyor.
+
+## Kararlar (2026-12-16)
+- İçerik kaynakları: GitHub profili ve repoları (`gh api`) ile kullanıcının yapıştırdığı LinkedIn özeti ve deneyim ekran görüntüsü. LinkedIn otomatik erişimi engelliyor (HTTP 999), içerik için kullanıcıdan isteyin.
+- Bölüm sırası: Hero → Hakkımda → Marquee → Ne yapıyorum → Deneyim → Projeler (masaüstünde yatay pinli kaydırma) → Yetenekler → Kod dışında (gitar) → İletişim.
+- `.nav` girişi GSAP ile değil, CSS ve `body.nav-in` sınıfıyla yapılıyor. Sebep: GSAP `from` animasyonu `.nav` üzerindeki CSS transition ile çakışıp menüyü ekran dışında bırakıyordu.
+- Hero shader'ı sRGB değerlerini olduğu gibi çıkarır (doku `NoColorSpace`, renderer `LinearSRGBColorSpace`). Arka plan rengi bu yüzden `THREE.Color` yerine `Vector3` olarak veriliyor; `THREE.Color` doğrusala çevirip rengi koyulaştırıyor.
+- Portre değişirse `depth()` içindeki kafa ve gövde koordinatları yeni görsele göre güncellenmeli.
+
+## Açık konular
+- Kullanıcının doğrulaması gereken metinler: Siliconmade açıklaması (unvandan çıkarıldı) ve defia Frontend rolündeki React Native ibaresi (özet metninden çıkarıldı). LinkedIn'deki "...more" kısımlarının tam metni henüz eklenmedi.
+- Test: headless Chrome (puppeteer-core, swiftshader) ile 1440x900 ve 390x844 ekran görüntüleri alındı, konsolda hata yok. Gerçek cihazlarda, Safari/Firefox'ta ve ses çalarken test edilmedi.
+- Henüz yayınlanmadı (GitHub Pages, Netlify veya Vercel'e olduğu gibi yüklenebilir). GitHub'daki eski `efealco/portfolyo` reposu bu projeden ayrı.
