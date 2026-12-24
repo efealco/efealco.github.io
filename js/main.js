@@ -52,6 +52,7 @@ const EN = {
   "work.label": "Selected work", "work.title": "Open-source <em>side projects.</em>",
   "work.bd": "A multi-tenant, AI-assisted helpdesk. In the live demo the whole backend, PostgreSQL included, runs in the browser. SLA tracking, Claude-powered triage and reply drafts, analytics; 480+ tests.",
   "work.ats": "Replay, debug and compare Claude agent runs: an animated swimlane graph, a timeline with the critical path, cost and cache analytics, and a diff between two runs.",
+  "work.fm": "A web and mobile guitar app from a single React Native codebase. The tuner's note detection is written from scratch in TypeScript; there is also an audio-clock metronome and practice tracking. The demo shows web and iPhone views side by side, synced live.",
   "work.p1": "A modular, scalable analytics dashboard built with Feature-Sliced Design. Server state with TanStack Query, UI state with Zustand; mocked API with MSW and tests with Vitest.",
   "work.p2": "Full-stack task management with Django + React. JWT auth, async notifications via Celery, object-level permissions and Docker containerisation.",
   "work.p3": "A drag-and-drop Kanban board with light/dark themes. Smooth interactions with dnd-kit, a scalable state architecture and persistent local storage.",
