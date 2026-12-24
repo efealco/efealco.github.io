@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="static">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // "static" = sade, animasyonsuz sürüm. JS yoksa ya da kütüphaneler gelmezse sayfa yine okunur.
+    (function () {
+      var root = document.documentElement;
+      var fallback = function () { if (!window.siteRevealed) root.classList.add("static"); };
+      root.classList.remove("static");
+      window.siteFallback = fallback;
+      window.addEventListener("error", function () { if (!window.siteStarted) fallback(); });
+      setTimeout(fallback, 12000);
+    })();
+  </script>
   <title>Efe Alço — Full-Stack Developer</title>
-  <meta name="description" content="Efe Alço — 5 yıllık deneyime sahip, frontend ağırlıklı Full-Stack Software Developer. React, Angular, React Native, Node.js." />
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Efe Alço — 5 yıllık deneyime sahip, frontend ağırlıklı Full-Stack Software Developer. React, Angular, React Native, Node.js." />
   <meta property="og:title" content="Efe Alço — Full-Stack Developer" />
   <meta property="og:description" content="Ölçeklenebilir, hızlı ve özenle tasarlanmış web deneyimleri." />
-  <meta property="og:image" content="assets/avatar.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://efealco.tech/" />
+  <meta property="og:site_name" content="Efe Alço" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:image" content="https://efealco.tech/assets/avatar.jpg" />
+  <meta property="og:image:width" content="1672" />
+  <meta property="og:image:height" content="941" />
+  <meta property="og:image:alt" content="Efe Alço'nun yağlı boya tarzı portresi" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://efealco.tech/" />
   <meta name="theme-color" content="#f4ecdf" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231d2433'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23f4ecdf' font-family='Georgia,serif' font-style='italic'>e.</text></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/avatar.jpg" />
+  <link rel="preload" as="image" href="assets/avatar-sm.jpg" media="(max-width: 699.98px)" />
+  <link rel="preload" as="image" href="assets/avatar.jpg" media="(min-width: 700px)" />
   <link rel="stylesheet" href="css/style.css" />
 
   <script type="importmap">
@@ -48,8 +69,8 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="#top" class="nav__logo" data-magnetic aria-label="Başa dön">efe<span>.</span></a>
-    <nav class="nav__links" aria-label="Ana menü">
+    <a href="#top" class="nav__logo" data-magnetic aria-label="Başa dön" data-i18n-attr="aria-label:aria.top">efe<span>.</span></a>
+    <nav class="nav__links" aria-label="Ana menü" data-i18n-attr="aria-label:aria.nav">
       <a href="#about" data-i18n="nav.about">Hakkımda</a>
       <a href="#experience" data-i18n="nav.exp">Deneyim</a>
       <a href="#work" data-i18n="nav.work">Projeler</a>
@@ -57,14 +78,14 @@
       <a href="#contact" data-i18n="nav.contact">İletişim</a>
     </nav>
     <div class="nav__actions">
-      <button class="lang" id="langToggle" data-magnetic aria-label="Dili değiştir">
+      <button class="lang" id="langToggle" data-magnetic aria-label="Dili değiştir" data-i18n-attr="aria-label:aria.lang">
         <span data-lang="tr">TR</span><span class="lang__sep">/</span><span data-lang="en">EN</span>
       </button>
-      <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Menü" data-i18n-attr="aria-label:aria.menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu" id="mobileMenu" inert>
     <a href="#about" data-i18n="nav.about">Hakkımda</a>
     <a href="#experience" data-i18n="nav.exp">Deneyim</a>
       <a href="#work" data-i18n="nav.work">Projeler</a>
@@ -80,7 +101,10 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero">
       <canvas class="hero__canvas" id="heroCanvas"></canvas>
-      <img class="hero__fallback" src="assets/avatar.jpg" alt="Efe Alço'nun yağlı boya tarzı portresi" />
+      <picture>
+        <source media="(max-width: 699.98px)" srcset="assets/avatar-sm.jpg" />
+        <img class="hero__fallback" src="assets/avatar.jpg" alt="Efe Alço'nun yağlı boya tarzı portresi" data-i18n-attr="alt:aria.portrait" />
+      </picture>
       <div class="hero__scrim"></div>
 
       <div class="hero__content">
@@ -105,7 +129,7 @@
         <div><span class="mono">02</span><span data-i18n="hero.meta2">Node.js · Python · C++ · Qt</span></div>
       </div>
 
-      <a href="#about" class="hero__scroll" aria-label="Aşağı kaydır">
+      <a href="#about" class="hero__scroll" aria-label="Aşağı kaydır" data-i18n-attr="aria-label:aria.scroll">
         <span data-i18n="hero.scroll">Kaydır</span>
         <span class="hero__scroll-line"></span>
       </a>
@@ -124,9 +148,9 @@
             <p data-i18n="about.p2">Almanya, Avusturya, Polonya ve Romanya'daki ekiplerle endüstriyel dijitalleşme projelerinde çalıştım. Bunlardan biri, Almanya'da 500'den fazla kuleye kurulan bir trafik kontrol sistemiydi.</p>
           </div>
           <div class="stats">
-            <div class="stat"><span class="stat__num" data-count="5">0</span><span class="stat__plus">+</span><span class="stat__label" data-i18n="about.stat1">yıl deneyim</span></div>
-            <div class="stat"><span class="stat__num" data-count="500">0</span><span class="stat__plus">+</span><span class="stat__label" data-i18n="about.stat2">kulede çalışan sistem</span></div>
-            <div class="stat"><span class="stat__num" data-count="4">0</span><span class="stat__label" data-i18n="about.stat3">ülkeden ekiplerle iş birliği</span></div>
+            <div class="stat"><span class="stat__num" data-count="5">5</span><span class="stat__plus">+</span><span class="stat__label" data-i18n="about.stat1">yıl deneyim</span></div>
+            <div class="stat"><span class="stat__num" data-count="500">500</span><span class="stat__plus">+</span><span class="stat__label" data-i18n="about.stat2">kulede çalışan sistem</span></div>
+            <div class="stat"><span class="stat__num" data-count="4">4</span><span class="stat__label" data-i18n="about.stat3">ülkeden ekiplerle iş birliği</span></div>
           </div>
         </div>
         <div class="about__visual">
@@ -240,7 +264,7 @@
               </div>
             </div>
             <div class="card__body">
-              <div class="card__top"><span class="mono">01 — 2026</span><span class="card__arrow">↗</span></div>
+              <div class="card__top"><span class="mono">01 — 2026</span><a class="card__demo" href="https://efealco.tech/beacon-desk/" target="_blank" rel="noopener" data-cursor="Demo"><span data-i18n="work.demo">Canlı demo</span><span class="sr-only"> — Beacon Desk</span></a><span class="card__arrow">↗</span></div>
               <h3>Beacon Desk</h3>
               <p data-i18n="work.bd">Çok kiracılı, yapay zekâ destekli yardım masası. Canlı demoda backend'in tamamı, PostgreSQL dahil, tarayıcıda çalışıyor. SLA takibi, Claude ile triage ve yanıt taslağı, analitik; 480+ test.</p>
               <ul class="tags"><li>TypeScript</li><li>React 19</li><li>Hono</li><li>PostgreSQL</li><li>PGlite</li><li>Claude API</li></ul>
@@ -258,7 +282,7 @@
               </div>
             </div>
             <div class="card__body">
-              <div class="card__top"><span class="mono">02 — 2026</span><span class="card__arrow">↗</span></div>
+              <div class="card__top"><span class="mono">02 — 2026</span><a class="card__demo" href="https://efealco.tech/agent-trace-studio/" target="_blank" rel="noopener" data-cursor="Demo"><span data-i18n="work.demo">Canlı demo</span><span class="sr-only"> — Agent Trace Studio</span></a><span class="card__arrow">↗</span></div>
               <h3>Agent Trace Studio</h3>
               <p data-i18n="work.ats">Claude ajan çalıştırmalarını yeniden oynatma, hata ayıklama ve karşılaştırma aracı. Animasyonlu swimlane grafiği, kritik yollu zaman çizelgesi, maliyet ve cache analizi, iki çalıştırma arasında fark görünümü.</p>
               <ul class="tags"><li>TypeScript</li><li>React</li><li>Claude API</li><li>Three.js</li></ul>
@@ -274,7 +298,7 @@
               </div>
             </div>
             <div class="card__body">
-              <div class="card__top"><span class="mono">03 — 2026</span><span class="card__arrow">↗</span></div>
+              <div class="card__top"><span class="mono">03 — 2026</span><a class="card__demo" href="https://efealco.tech/analytics-dashboard/" target="_blank" rel="noopener" data-cursor="Demo"><span data-i18n="work.demo">Canlı demo</span><span class="sr-only"> — Analytics Dashboard</span></a><span class="card__arrow">↗</span></div>
               <h3>Analytics Dashboard</h3>
               <p data-i18n="work.p1">Feature-Sliced Design ile kurulmuş modüler, ölçeklenebilir bir analiz paneli. Sunucu state'i TanStack Query, UI state'i Zustand ile; MSW ile mock API ve Vitest testleri.</p>
               <ul class="tags"><li>React 18</li><li>TypeScript</li><li>TanStack Query</li><li>Zustand</li><li>Tailwind v4</li></ul>
@@ -306,7 +330,7 @@
               </div>
             </div>
             <div class="card__body">
-              <div class="card__top"><span class="mono">05 — 2025</span><span class="card__arrow">↗</span></div>
+              <div class="card__top"><span class="mono">05 — 2025</span><a class="card__demo" href="https://efealco.tech/DnD-Kanban-Board/" target="_blank" rel="noopener" data-cursor="Demo"><span data-i18n="work.demo">Canlı demo</span><span class="sr-only"> — Kanban Board</span></a><span class="card__arrow">↗</span></div>
               <h3>DnD Kanban Board</h3>
               <p data-i18n="work.p3">Sürükle-bırak destekli, açık/koyu temalı Kanban panosu. dnd-kit ile akıcı etkileşim, ölçeklenebilir state mimarisi ve kalıcı yerel depolama.</p>
               <ul class="tags"><li>React</li><li>TypeScript</li><li>dnd-kit</li><li>MUI</li><li>Emotion</li></ul>
@@ -322,7 +346,7 @@
               </div>
             </div>
             <div class="card__body">
-              <div class="card__top"><span class="mono">06 — 2026</span><span class="card__arrow">↗</span></div>
+              <div class="card__top"><span class="mono">06 — 2026</span><a class="card__demo" href="https://efealco.tech/freelance-dashboard/" target="_blank" rel="noopener" data-cursor="Demo"><span data-i18n="work.demo">Canlı demo</span><span class="sr-only"> — Freelance Dashboard</span></a><span class="card__arrow">↗</span></div>
               <h3>Freelance Dashboard</h3>
               <p data-i18n="work.p4">Freelance geliştiriciler için SaaS paneli: rol tabanlı yetkilendirme, CRUD akışları, sahte ödeme entegrasyonu ve testler.</p>
               <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>MUI</li><li>Axios</li></ul>
@@ -427,9 +451,9 @@
     <a href="#top" class="link-roll"><span data-text="↑ Başa dön" data-i18n="footer.top">↑ Başa dön</span></a>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" onerror="siteFallback()"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" onerror="siteFallback()"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" onerror="siteFallback()"></script>
 </body>
 </html>

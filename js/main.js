@@ -58,7 +58,7 @@ const EN = {
   "work.p4": "A SaaS dashboard for freelance developers: role-based auth, CRUD flows, mock payments and tests.",
   "work.p5": "SwiftUI booking and filterable/sortable menu apps built for the Meta iOS Developer program.",
   "work.p6": "A responsive restaurant site with a reservation flow, built for the Meta Front-End Developer program.",
-  "work.more": "See all",
+  "work.more": "See all", "work.demo": "Live demo",
   "skills.label": "Toolbox", "skills.title": "The right tool <em>for every job.</em>",
   "skills.g1": "Core", "skills.g2": "State & Data", "skills.g3": "Mobile", "skills.g4": "Backend", "skills.g5": "Infra & Tools",
   "skills.hint": "drag to rotate",
@@ -67,11 +67,20 @@ const EN = {
   "beyond.soundOff": "Sound off", "beyond.soundOn": "Sound on",
   "contact.label": "Contact", "contact.l1": "Got an idea?", "contact.l2": "Let's talk.", "contact.write": "Write me",
   "footer.made": "Made with Three.js, GSAP and plenty of coffee.", "footer.top": "↑ Back to top",
+  "meta.desc": "Efe Alço — frontend-heavy Full-Stack Software Developer with 5 years of experience. React, Angular, React Native, Node.js.",
+  "aria.top": "Back to top", "aria.nav": "Main menu", "aria.lang": "Change language", "aria.menu": "Menu", "aria.scroll": "Scroll down",
+  "aria.portrait": "Oil-painting style portrait of Efe Alço",
 };
 const TR = { "beyond.soundOn": "Ses açık" };
 document.querySelectorAll("[data-i18n]").forEach((el) => {
   const k = el.dataset.i18n;
   if (!(k in TR)) TR[k] = el.innerHTML.trim();
+});
+// data-i18n-attr="attribute:key" translates an attribute instead of the content
+const i18nAttrs = [...document.querySelectorAll("[data-i18n-attr]")].map((el) => {
+  const [attr, k] = el.dataset.i18nAttr.split(":");
+  TR[k] = el.getAttribute(attr);
+  return { el, attr, k };
 });
 
 let lang = localStorage.getItem("lang") || "tr";
@@ -89,6 +98,7 @@ function applyLang(l) {
     el.innerHTML = v;
     if (el.dataset.text !== undefined) el.dataset.text = el.textContent;
   });
+  i18nAttrs.forEach(({ el, attr, k }) => el.setAttribute(attr, dict[k] ?? TR[k]));
   document.querySelectorAll(".lang span[data-lang]").forEach((s) => s.classList.toggle("is-active", s.dataset.lang === l));
   langListeners.forEach((fn) => fn(l));
 }
@@ -130,6 +140,7 @@ const burger = document.getElementById("burger");
 const mobileMenu = document.getElementById("mobileMenu");
 function closeMenu() {
   mobileMenu.classList.remove("is-open");
+  mobileMenu.inert = true;
   burger.setAttribute("aria-expanded", "false");
   document.body.classList.remove("menu-open");
   lenis?.start();
@@ -137,9 +148,15 @@ function closeMenu() {
 burger.addEventListener("click", () => {
   const open = !mobileMenu.classList.contains("is-open");
   mobileMenu.classList.toggle("is-open", open);
+  mobileMenu.inert = !open;
   burger.setAttribute("aria-expanded", String(open));
   document.body.classList.toggle("menu-open", open);
   if (open) lenis?.stop(); else lenis?.start();
+});
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !mobileMenu.classList.contains("is-open")) return;
+  closeMenu();
+  burger.focus();
 });
 
 let lastY = 0;
@@ -153,15 +170,6 @@ function onScroll() {
   progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 }
 window.addEventListener("scroll", onScroll, { passive: true });
-
-document.querySelectorAll(".nav__links a").forEach((a) => {
-  const sec = document.querySelector(a.getAttribute("href"));
-  if (!sec) return;
-  ScrollTrigger.create({
-    trigger: sec, start: "top 50%", end: "bottom 50%",
-    onToggle: (self) => a.classList.toggle("is-active", self.isActive),
-  });
-});
 
 /* =========================================================
    Custom cursor + magnetic elements
@@ -834,6 +842,7 @@ function setupScroll() {
   document.querySelectorAll("[data-count]").forEach((el) => {
     const target = +el.dataset.count;
     const obj = { v: 0 };
+    el.textContent = "0";
     gsap.to(obj, {
       v: target, duration: 2, ease: "power2.out",
       scrollTrigger: { trigger: el, start: "top 90%" },
@@ -900,20 +909,31 @@ function setupScroll() {
       x: () => -dist(), ease: "none",
       scrollTrigger: {
         trigger: ".work__pin", start: "top 12%", end: () => "+=" + dist(),
-        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        pin: true, refreshPriority: 1, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
       },
     });
     // cards lean in as they travel
     gsap.utils.toArray(".work__track .card").forEach((card) => {
-      gsap.fromTo(card, { rotateY: -18, z: -120 }, {
-        rotateY: 0, z: 0, ease: "none",
+      // animate CSS variables: an inline transform would override the hover tilt
+      gsap.fromTo(card, { "--enter-ry": "-18deg", "--enter-z": "-120px" }, {
+        "--enter-ry": "0deg", "--enter-z": "0px", ease: "none",
         scrollTrigger: { trigger: card, containerAnimation: tween, start: "left 100%", end: "left 55%", scrub: true },
       });
     });
   });
   mm.add("(max-width: 900px)", () => {
     gsap.utils.toArray(".work__track .card").forEach((card) => {
-      gsap.from(card, { y: 80, opacity: 0, rotateX: -20, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 88%" } });
+      gsap.from(card, { y: 80, opacity: 0, rotateX: -20, transformPerspective: 1400, duration: 1.1, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: card, start: "top 88%" } });
+    });
+  });
+
+  // active nav link; the pin above has refreshPriority 1, so these positions include its scroll distance
+  document.querySelectorAll(".nav__links a").forEach((a) => {
+    const sec = document.querySelector(a.getAttribute("href"));
+    if (!sec) return;
+    ScrollTrigger.create({
+      trigger: sec, start: "top 50%", end: "bottom 50%",
+      onToggle: (self) => a.classList.toggle("is-active", self.isActive),
     });
   });
 
@@ -940,10 +960,6 @@ function setupScroll() {
   gsap.from(".contact__circle", {
     scale: 0, rotate: -90, duration: 1.4, ease: "elastic.out(1, 0.5)",
     scrollTrigger: { trigger: ".contact__row", start: "top 90%" },
-  });
-  gsap.to(".contact__circle", {
-    rotate: 360, ease: "none",
-    scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom top", scrub: true },
   });
   gsap.from(".contact__links li", {
     y: 30, opacity: 0, stagger: 0.1, duration: 1, ease: "power3.out",
@@ -982,6 +998,10 @@ function intro() {
   tl.play();
 
   function reveal() {
+    // if the 12 s fallback already showed the static page, don't bring the loader back
+    if (document.documentElement.classList.contains("static")) document.querySelector(".loader").style.display = "none";
+    window.siteRevealed = true;
+    document.documentElement.classList.remove("static");
     const r = gsap.timeline({
       onComplete: () => {
         document.querySelector(".loader").remove();
@@ -1001,4 +1021,5 @@ function intro() {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
+window.siteStarted = true;
 intro();

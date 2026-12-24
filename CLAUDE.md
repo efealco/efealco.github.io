@@ -31,6 +31,13 @@
 - Hero shader'ı sRGB değerlerini olduğu gibi çıkarır (doku `NoColorSpace`, renderer `LinearSRGBColorSpace`). Arka plan rengi bu yüzden `THREE.Color` yerine `Vector3` olarak veriliyor; `THREE.Color` doğrusala çevirip rengi koyulaştırıyor.
 - Portre değişirse `depth()` içindeki kafa ve gövde koordinatları yeni görsele göre güncellenmeli.
 
+## Kararlar (2026-12-24)
+- `<html class="static">`: JS yoksa, CDN'e ulaşılamazsa ya da açılış 12 sn'de bitmezse gösterilen animasyonsuz sürüm. `<head>` içindeki satır içi betik ve `main.js` içindeki `reveal()` yönetir.
+- Proje kartlarının giriş animasyonu `--enter-ry` / `--enter-z` değişkenleriyle yapılıyor. Satır içi transform, fareyle eğilme efektini ezer.
+- Menü vurgusu tetikleyicileri `setupScroll` içinde, pinden sonra kuruluyor; pinde `refreshPriority: 1` var. Yoksa Projeler'den sonraki bölümler yanlış hesaplanıyor.
+- Nitelik çevirileri: `data-i18n-attr="nitelik:anahtar"`.
+- Canlı demolar `https://efealco.tech/<repo>/` adresinde. Diğer kartlar yalnızca GitHub'a gider.
+
 ## Açık konular
 - Kullanıcının doğrulaması gereken metinler: Siliconmade açıklaması (unvandan çıkarıldı) ve defia Frontend rolündeki React Native ibaresi (özet metninden çıkarıldı). LinkedIn'deki "...more" kısımlarının tam metni henüz eklenmedi.
 - Test: headless Chrome (puppeteer-core, swiftshader) ile 1440x900 ve 390x844 ekran görüntüleri alındı, konsolda hata yok. Gerçek cihazlarda, Safari/Firefox'ta ve ses çalarken test edilmedi.

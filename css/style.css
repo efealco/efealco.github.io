@@ -41,6 +41,9 @@ body {
   overflow-x: hidden;
 }
 body.is-loading { overflow: hidden; }
+/* off-screen entrance offsets and the rotated marquee must not widen the page on phones */
+main { overflow-x: clip; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Paper grain over everything */
 body::after {
@@ -317,7 +320,7 @@ body.menu-open .burger span { background: var(--cream); }
 .work { position: relative; }
 .work__head { padding-bottom: 3rem; }
 .work__pin { overflow: hidden; }
-.work__track { display: flex; gap: 1.6rem; padding: 0 var(--pad) 6rem; width: max-content; perspective: 1400px; }
+.work__track { display: flex; gap: 1.6rem; padding: 0 var(--pad) 6rem; width: max-content; }
 .card {
   position: relative;
   width: clamp(300px, 34vw, 480px);
@@ -327,7 +330,7 @@ body.menu-open .burger span { background: var(--cream); }
   overflow: hidden;
   display: flex; flex-direction: column;
   transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform: perspective(1400px) translateZ(var(--enter-z, 0px)) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--enter-ry, 0deg)));
   transition: transform .6s var(--ease), box-shadow .6s var(--ease);
 }
 .card:hover { box-shadow: 0 40px 80px -40px rgba(29, 36, 51, 0.45); }
@@ -352,10 +355,12 @@ body.menu-open .burger span { background: var(--cream); }
 .card__visual--6 { background: radial-gradient(circle at 20% 30%, #f4ecdf, transparent 55%), radial-gradient(circle at 80% 80%, #4a78a8, transparent 60%), var(--sky); }
 .card__visual--7 { background: radial-gradient(circle at 25% 25%, #8fb0d0, transparent 55%), radial-gradient(circle at 80% 85%, #c8714f, transparent 55%), var(--blue-deep); }
 .card__visual--8 { background: radial-gradient(circle at 75% 20%, #f1d3b1, transparent 55%), radial-gradient(circle at 15% 85%, #4a78a8, transparent 60%), var(--sand); }
-.card__body { padding: 1.6rem 1.7rem 1.9rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; transform: translateZ(40px); }
+.card__body { padding: 1.6rem 1.7rem 1.9rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; transform: translateZ(40px); position: relative; z-index: 5; pointer-events: none; }
 .card__top { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); }
 .card__arrow { font-size: 1.3rem; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .4s, color .4s, transform .6s var(--ease); }
 .card:hover .card__arrow { background: var(--ink); color: var(--cream); transform: rotate(45deg); }
+.card__demo { pointer-events: auto; margin-left: auto; margin-right: 0.6rem; font-size: 0.82rem; font-weight: 500; line-height: 1; padding: 0.75rem 1rem; border-radius: 99px; background: var(--ink); color: var(--cream); transition: background .4s; }
+.card__demo:hover, .card__demo:focus-visible { background: var(--blue-deep); }
 .card h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 2.4vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.05; }
 .card p { color: var(--ink-soft); font-size: 0.93rem; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.6rem; }
@@ -518,6 +523,15 @@ body.menu-open .burger span { background: var(--cream); }
 /* ============ REVEAL HELPERS ============ */
 .reveal-up { opacity: 0; transform: translateY(24px); }
 .no-js .reveal-up, .reduced .reveal-up { opacity: 1; transform: none; }
+
+/* ============ STATIC FALLBACK (no JS / CDN unreachable) ============ */
+.static body { overflow-y: auto; }
+.static .loader, .static .cursor, .static .hero__canvas, .static .burger, .static .lang, .static .about__visual, .static .sphere-wrap, .static .guitar, .static #soundToggle, .static .beyond__sub { display: none; }
+.static .hero__fallback, .static .reveal-up { opacity: 1; transform: none; }
+.static body .nav { opacity: 1; transform: none; }
+.static body, .static a, .static button { cursor: auto; }
+.static a { cursor: pointer; }
+.static .work__pin { overflow-x: auto; }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 1100px) {
