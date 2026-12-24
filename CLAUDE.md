@@ -36,6 +36,7 @@
 - Proje kartlarının giriş animasyonu `--enter-ry` / `--enter-z` değişkenleriyle yapılıyor. Satır içi transform, fareyle eğilme efektini ezer.
 - Menü vurgusu tetikleyicileri `setupScroll` içinde, pinden sonra kuruluyor; pinde `refreshPriority: 1` var. Yoksa Projeler'den sonraki bölümler yanlış hesaplanıyor.
 - Nitelik çevirileri: `data-i18n-attr="nitelik:anahtar"`.
+- CV: `assets/Efe_Alco_CV.pdf`, telefon numarası bilerek çıkarıldı (repo herkese açık). Güncellerken numaralı sürümü commit etmeyin.
 - Canlı demolar `https://efealco.tech/<repo>/` adresinde. Diğer kartlar yalnızca GitHub'a gider.
 
 ## Açık konular

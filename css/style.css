@@ -470,6 +470,8 @@ body.menu-open .burger span { background: var(--cream); }
 .timeline__item .tags { margin-top: 0.4rem; }
 .timeline__year { white-space: nowrap; }
 .certs { margin-top: 3rem; color: var(--ink-soft); padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 980px; }
+.journey__cv { margin-top: 1.8rem; }
+.journey__cv:hover .arrow { transform: translateY(3px); }
 
 /* ============ BEYOND / GUITAR ============ */
 .beyond { clip-path: inset(0% 0% 0% 0% round 36px); background: var(--ink); color: var(--cream); border-radius: 36px; margin: 0 clamp(0.5rem, 1.5vw, 1.5rem); overflow: hidden; }
