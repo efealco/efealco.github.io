@@ -355,7 +355,7 @@ body.menu-open .burger span { background: var(--cream); }
 .card__visual--6 { background: radial-gradient(circle at 20% 30%, #f4ecdf, transparent 55%), radial-gradient(circle at 80% 80%, #4a78a8, transparent 60%), var(--sky); }
 .card__visual--7 { background: radial-gradient(circle at 25% 25%, #8fb0d0, transparent 55%), radial-gradient(circle at 80% 85%, #c8714f, transparent 55%), var(--blue-deep); }
 .card__visual--8 { background: radial-gradient(circle at 75% 20%, #f1d3b1, transparent 55%), radial-gradient(circle at 15% 85%, #4a78a8, transparent 60%), var(--sand); }
-.card__visual--9 { background: radial-gradient(circle at 20% 20%, #c8714f, transparent 60%), radial-gradient(circle at 85% 85%, #d9a35f, transparent 55%), var(--ink); }
+.card__visual--9 { background: radial-gradient(circle at 12% 10%, #2b4fa8, transparent 58%), radial-gradient(circle at 92% 95%, rgba(255,180,84,.55), transparent 50%), #0b0d14; }
 .card__body { padding: 1.6rem 1.7rem 1.9rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; transform: translateZ(40px); position: relative; z-index: 5; pointer-events: none; }
 .card__top { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); }
 .card__arrow { font-size: 1.3rem; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .4s, color .4s, transform .6s var(--ease); }
@@ -392,16 +392,27 @@ body.menu-open .burger span { background: var(--cream); }
 .mock--trace span:nth-child(3) { background: var(--terracotta); animation-delay: .6s; }
 .mock--trace span:nth-child(4) { background: var(--cream); animation-delay: .9s; }
 @keyframes grow { from { transform: scaleX(0.2); } to { transform: scaleX(1); } }
+/* The base state is a string in tune; the animations lead there, so reduced motion shows it too. */
 .mock--fretmate { width: 76%; padding-right: 2.2rem; }
-.mock--fretmate .window, .mock--fretmate .phone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(250,246,239,.95); box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
-.mock--fretmate .window { height: 160px; border-radius: 12px; border-top: 16px solid var(--sand); padding-right: 2rem; }
-.mock--fretmate .window::before { content: ""; position: absolute; top: 5px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); box-shadow: 10px 0 var(--ochre), 20px 0 var(--sky); }
-.mock--fretmate .phone { position: absolute; right: 0; bottom: -18px; width: 80px; height: 150px; border-radius: 18px; border: 5px solid var(--ink); background: var(--paper); }
-.mock--fretmate .dial { --r: 58px; position: relative; width: calc(var(--r) * 2); height: var(--r); border: 6px solid var(--sky); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; }
-.mock--fretmate .phone .dial { --r: 28px; border-width: 4px; border-bottom: 0; }
-.mock--fretmate .dial i { position: absolute; left: calc(50% - 1.5px); bottom: 0; width: 3px; height: 78%; border-radius: 3px; background: var(--terracotta); transform-origin: bottom; animation: needle 2.8s ease-in-out infinite alternate; }
-.mock--fretmate b { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; line-height: 1; }
-@keyframes needle { from { transform: rotate(-32deg); } to { transform: rotate(18deg); } }
+.mock--fretmate .window, .mock--fretmate .phone { background: #0b0d14; box-shadow: 0 20px 40px -20px rgba(0,0,0,.8); }
+.mock--fretmate .window { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; height: 160px; padding-right: 2.6rem; border: 1px solid rgba(243,237,226,.16); border-top: 16px solid #1e2436; border-radius: 12px; }
+.mock--fretmate .window::before { content: ""; position: absolute; top: -11px; left: 10px; width: 6px; height: 6px; border-radius: 50%; background: #ff7a5c; box-shadow: 10px 0 #ffb454, 20px 0 #63e6ae; }
+.mock--fretmate .phone { overflow: hidden; position: absolute; right: 0; bottom: -18px; width: 84px; height: 160px; padding-top: 14px; border-radius: 20px; border: 4px solid #1e2436; outline: 1px solid rgba(243,237,226,.22); }
+.mock--fretmate b { font-family: var(--mono); font-size: 1.7rem; font-weight: 500; line-height: 1; text-align: center; color: #63e6ae; animation: tuneIn 4.2s ease-in-out infinite; }
+.mock--fretmate svg { display: block; width: 100%; fill: none; stroke-linecap: round; }
+.mock--fretmate .window svg { height: 62px; }
+.mock--fretmate .target, .mock--fretmate .played { transform-origin: 0 30px; stroke-width: 2.5; }
+.mock--fretmate .target { stroke: #f3ede2; animation: waveFade 4.2s ease-in-out infinite; opacity: 0; }
+.mock--fretmate .played { transform-origin: 0 30px; stroke: #63e6ae; filter: drop-shadow(0 0 5px rgba(99,230,174,.7)); animation: waveFuse 4.2s ease-in-out infinite; }
+.mock--fretmate .phone svg { height: 100%; }
+.mock--fretmate .head { fill: #5a3322; stroke: #ffb454; stroke-width: 1; }
+.mock--fretmate .strings { stroke: #f3ede2; stroke-width: 1; }
+.mock--fretmate .pegs { fill: #9aa3b8; }
+.mock--fretmate .peg { fill: #ffb454; transform-box: fill-box; transform-origin: center; animation: pegTurn 4.2s ease-in-out infinite; }
+@keyframes tuneIn { 0%, 45%, 100% { color: #6fb7ff; } 60%, 90% { color: #63e6ae; } }
+@keyframes waveFuse { 0%, 100% { transform: translateX(-30px) scaleY(.7); stroke: #6fb7ff; } 45% { stroke: #6fb7ff; } 60%, 90% { transform: none; stroke: #63e6ae; } }
+@keyframes waveFade { 0%, 45%, 100% { opacity: .85; } 60%, 90% { opacity: 0; } }
+@keyframes pegTurn { 0%, 100% { transform: none; } 20%, 40% { transform: scaleY(.45); } 30%, 60%, 90% { transform: none; } }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 .mock { position: relative; z-index: 1; transform: translateZ(60px); transition: transform .8s var(--ease); }
 .card:hover .mock { transform: translateZ(60px) translateY(-6px) scale(1.03); }
