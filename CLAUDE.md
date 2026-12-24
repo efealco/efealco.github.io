@@ -16,6 +16,7 @@
   - `initGuitar`: SVG teller ve Karplus-Strong ses sentezi.
   - `setupScroll`: tüm ScrollTrigger animasyonları. Preloader bitince çalışır.
   - `intro`: preloader ve giriş animasyonu.
+- `js/analytics.js`: GoatCounter ziyaret sayacı (panel: https://efealco.goatcounter.com). `main.js`'ten bağımsız. Olaylar: `cv-download`, `email`, `linkedin`, `github-<repo>`, `github-profile`, `demo-<repo>`, `lang-<dil>`, `section-<id>`. Localhost sayılmaz. Demolar ayrı repolarda, içlerinde sayaç yok.
 - `assets/avatar.jpg` (masaüstü) ve `assets/avatar-sm.jpg` (<700px): `avatar.png`'den `sips` ile üretildi. Orijinal `avatar.png` kökte duruyor.
 
 ## Yayın
